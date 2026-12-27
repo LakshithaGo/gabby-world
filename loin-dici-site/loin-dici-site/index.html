@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loin d'ici, far from here</title>
+<meta name="claude:search" content="A personal story website for an independent clothing studio, told as a route through the places and stages its founder has passed through: home, tennis, college, art, screen printing, a first collection and the community around it. Deep red bands, big serif lettering, a route line linking each stop, a photo gallery and a branching map of paths still ahead. Like a founder story page, a scrapbook or an about page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Yellowtail&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#140b0b);--ink:light-dark(#1c1414,#f3ece6);--soft:light-dark(#5e5050,#c7b9b2);
+--red:#8a1a1d;--red2:light-dark(#6e1416,#5a1012);--cream:#f4e6cf;--line:light-dark(#e6dcd6,#3a2525);--card:light-dark(#fff,#1e1212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.script{font-family:Yellowtail,"Brush Script MT",cursive}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+
+/* hero */
+.hero{background:var(--red);color:var(--cream);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.01em}
+.hero .script{font-size:clamp(34px,5vw,60px);display:block;margin:-.1em 0 .4em .1em;color:#fff}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:0 0 1.4em;color:#f1dcc4}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:4px;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px -20px #0008}
+.hero figcaption{position:absolute;left:-14px;bottom:22px;background:var(--cream);color:var(--red);padding:8px 14px;font-family:Yellowtail,cursive;font-size:24px;transform:rotate(-3deg)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--cream);color:var(--red);font-weight:600;text-decoration:none}
+.btn:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* route */
+.route{background:var(--red2);color:var(--cream);padding-block:22px}
+.stops{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1240px;margin:0 auto;padding-bottom:4px}
+.stops a{flex:1 0 108px;scroll-snap-align:start;text-decoration:none;position:relative;padding-top:26px;text-align:center;font-size:14px;line-height:1.3;color:#f1dcc4}
+.stops a::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:#f4e6cf55}
+.stops a::after{content:"";position:absolute;top:2px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--red2);border:3px solid var(--cream)}
+.stops a:first-child::before{left:50%}.stops a:last-child::before{right:50%}
+.stops a:hover,.stops a:focus-visible{color:#fff}
+.stops a.on::after{background:var(--cream)}
+
+/* chapters */
+.chap .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.chap:nth-of-type(even) .wrap > figure{order:-1}
+.num{font-family:Yellowtail,cursive;color:var(--red);font-size:28px;display:block;margin-bottom:6px}
+:root:not([data-theme=light]) .num{color:light-dark(var(--red),#e08a7f)}
+.chap h2{font-size:clamp(36px,5vw,56px);margin-bottom:.4em}
+.chap p{max-width:34em;color:var(--soft);margin:0 0 1em}
+.chap p b{color:var(--ink);font-weight:600}
+blockquote{margin:1.2em 0 0;padding:0 0 0 18px;border-left:3px solid var(--red);font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);line-height:1.3;color:var(--ink);max-width:28em}
+.chap figure{margin:0;display:grid;gap:12px}
+.chap figure img{width:100%;border-radius:4px;object-fit:cover;aspect-ratio:4/3}
+.chap figure.pair{grid-template-columns:1fr 1fr}
+.chap figure.pair img{aspect-ratio:3/4}
+.chap figcaption{font-size:14px;color:var(--soft);grid-column:1/-1}
+.place{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;padding:0;list-style:none}
+.place li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+
+/* big red interlude */
+.inter{background:var(--red);color:var(--cream);text-align:center}
+.inter h2{font-size:clamp(40px,7vw,88px)}
+.inter p{max-width:36em;margin:1em auto 0;color:#f1dcc4}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.gal-head h2{font-size:clamp(36px,5vw,56px)}
+.nav{display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(78vw,320px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+
+/* paths ahead */
+.ahead{background:var(--red2);color:var(--cream)}
+.ahead h2{font-size:clamp(40px,6vw,72px)}
+.ahead .lead{max-width:36em;color:#f1dcc4;margin:.6em 0 2em}
+.map{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;align-items:stretch}
+.origin{display:flex;flex-direction:column;justify-content:center;padding-right:24px}
+.origin .script{font-size:34px;color:#fff}
+.origin small{color:#f1dcc4;font-size:14px}
+.paths{display:grid;gap:12px;border-left:4px solid #f4e6cf55;padding-left:24px}
+.path{position:relative;background:#ffffff10;border:1px solid #f4e6cf33;border-radius:6px;padding:16px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.path::before{content:"";position:absolute;left:-28px;top:26px;width:24px;height:4px;background:#f4e6cf55}
+.path h3{font-size:26px}
+.path .tag{font-size:13px;color:#f1dcc4;display:block;margin-top:2px}
+.path p{margin:.6em 0 0;color:#f1dcc4;display:none}
+.path[aria-expanded=true]{background:var(--cream);color:var(--red)}
+.path[aria-expanded=true] p,.path[aria-expanded=true] .tag{display:block;color:#5a1012}
+.path[aria-expanded=true]::before{background:var(--cream)}
+
+footer{background:#1a0a0b;color:#e9d6c4;text-align:center}
+footer .script{font-size:clamp(40px,6vw,64px);color:#fff}
+footer p{margin:.4em auto;max-width:34em;color:#cdb6a6}
+footer a{color:#fff}
+
+@media(max-width:780px){
+ .hero .wrap,.chap .wrap{grid-template-columns:1fr}
+ .chap:nth-of-type(even) .wrap > figure{order:0}
+ .hero figure{max-width:420px}
+ .map{grid-template-columns:1fr}.origin{padding:0 0 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Loin d'ici</h1>
+   <span class="script">Far From Here</span>
+   <p>The worlds Gabrielle Brideau has passed through, from a tennis court at seventeen to a screen-printing studio in New Jersey, and the roads that are still open from here.</p>
+   <a class="btn" href="#home">Follow the route</a>
+  </div>
+  <figure>
+   <img src="images/passion-duo.jpg" alt="Two people seated on a white plinth wearing a Loin D'ici tee and a red Loin D'ici hoodie">
+   <figcaption>The Passion Project</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="route" aria-label="Chapters">
+ <div class="stops" id="stops"></div>
+</nav>
+
+<main id="chapters"></main>
+
+<section class="band inter">
+ <div class="wrap">
+  <h2>Giving shape to<br>the unknown self</h2>
+  <p>Every piece is printed by hand, in house. The name is a reminder of how far she came to make them.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="galh">
+ <div class="wrap">
+  <div class="gal-head">
+   <h2 id="galh">From the studio</h2>
+   <div class="nav"><button id="prev" aria-label="Previous photo">&larr;</button><button id="next" aria-label="Next photo">&rarr;</button></div>
+  </div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band ahead" id="ahead" aria-labelledby="aheadh">
+ <div class="wrap">
+  <h2 id="aheadh">Roads still open</h2>
+  <p class="lead">Every chapter so far started with a leap into somewhere new. These are some of the directions sitting open from where she stands now. None of them is decided, and that is the point.</p>
+  <div class="map">
+   <div class="origin"><span class="script">You are here</span><small>Studio, New Jersey</small></div>
+   <div class="paths" id="paths"></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <span class="script">Pour Gabrielle</span>
+  <p>A gift, made by a friend, to say: look how far you've come.</p>
+  <p><a href="https://www.instagram.com/loindici.studio/">@loindici.studio</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const chapters=[
+ {id:'home',title:'Home',place:['Canada'],
+  text:'<p>It starts with a French-Canadian girl and a racket. At <b>seventeen</b>, she packed up and left home to chase her tennis dream in the States.</p><p>Everything that came after carries that first distance with it. It is where the name comes from.</p>',
+  quote:'Loin d\u2019ici means far from here.',img:['print-closeup.jpg'],alt:['Close-up of cream screen-printed Loin D\u2019ici lettering on a red hoodie'],cap:'The name, printed by hand.'},
+ {id:'court',title:'The court',place:['New York','Florida'],
+  text:'<p>New York first, then Florida. Years of early practices and long seasons, learning what it costs to go after one thing completely.</p>',
+  quote:'Truly pursue something with your everything, where you give it your all, day in and out.',img:['passion-wide.jpg'],alt:['Two people in Loin D\u2019ici pieces in a studio portrait'],cap:'The Passion Project shoot.'},
+ {id:'college',title:'The college',place:['New Jersey','TCNJ'],
+  text:'<p>Tennis brought her to <b>The College of New Jersey</b>. Then, somewhere between practice and class, a second world opened up.</p><p>She started making art, and she couldn\u2019t stop.</p>',
+  img:['studio-friends.jpg'],alt:['Two friends in the print studio wearing a denim jacket and a pink Loin D\u2019ici tee'],cap:'Friends in the print studio.'},
+ {id:'prints',title:'The prints',place:['Vending fairs'],
+  text:'<p>She began selling her art prints at campus vending fairs. One day a professor said: <b>put your art on clothes</b>.</p><p>At first it went over her head. Then she looked into it, and fell all the way in.</p>',
+  img:['tee-rack.jpg','filmmaker.jpg'],alt:['A cream tee with a black graphic hanging on a drying rack','A filmmaker in a white Loin D\u2019ici tee holding a camera'],cap:'Early tees.'},
+ {id:'studio',title:'The studio',place:['Screen printing','By hand'],
+  text:'<p>Ink, screens, squeegees and drying racks. Every piece is <b>printed by hand, in house</b>, one pull at a time.</p><p>The dark blue work jacket, <i>Somewhere in the In-Betweens</i>, came to life here, sample by sample.</p>',
+  img:['screen-print.jpg','work-jacket.jpg'],alt:['Gloved hands pulling white ink across a screen','A dark work jacket printed with SOME LOIN hanging in the studio'],cap:'Somewhere in the In-Betweens.'},
+ {id:'passion',title:'The Passion Project',place:['First collection'],
+  text:'<p>Her first full clothing collection: hoodies, tees and canvas patches, made start to finish by one person. Since then, <b>around a hundred hoodies and tees</b> have found their people, mostly through fairs and word of mouth.</p>',
+  quote:'This is The Passion Project. First of many\u2026 hopefully, lol.',img:['grey-hoodie.jpg','denim-jacket.jpg'],alt:['A grey Loin D\u2019ici hoodie in motion blur','A denim chore jacket with Loin D\u2019ici patches'],cap:'Hoodie and denim jacket.'},
+ {id:'roots',title:'Back to the roots',place:['One of ones'],
+  text:'<p>A collection made entirely from thrifted pieces: patchwork, colour layering, no plan for how anything would turn out.</p><p>A return to why she started in the first place, which was having fun.</p>',
+  quote:'Finding the beauty of having no plan.',img:['tote.jpg'],alt:['A yellow and cream canvas tote with a printed boat graphic'],cap:'A one-of-one tote.'},
+ {id:'people',title:'The people',place:['Workshops','Collabs','Montreal'],
+  text:'<p>A flash workshop where anyone could bring a blank and print it themselves. A limited <b>SG x Loin D\u2019ici</b> drop for F/W 2025. New visuals with <b>alx.films</b> back in Montreal, closer to home.</p><p>The brand became a reason for people to show up.</p>',
+  img:['workshop.jpg','work-jacket-dark.jpg'],alt:['Two friends at the flash workshop in the studio','A dark work jacket on a hanger'],cap:'The first flash workshop.'}
+];
+const ahead=[
+ {t:'California',tag:'Where the blanks are made',p:'Closer to the makers of her blanks, and to a fashion scene where independent labels grow fast. A new coast, another leap.'},
+ {t:'Montreal',tag:'Back toward home',p:'A studio in the city where the latest visuals were shot. Far from here could start to mean close to home.'},
+ {t:'The workshop',tag:'Teaching the craft',p:'More flash events where people print their own pieces. Turning a skill learned alone into something shared.'},
+ {t:'The studio, open online',tag:'A shop of her own',p:'Pre-order drops anyone can reach, wherever they are, without a DM.'},
+ {t:'Back to the canvas',tag:'Art first',p:'Prints, paintings and installations. The clothes came from the art, and the art can go anywhere.'}
+];
+document.getElementById('stops').innerHTML=chapters.map(c=>`<a href="#${c.id}">${c.title}</a>`).join('')+'<a href="#ahead">Ahead</a>';
+document.getElementById('chapters').innerHTML=chapters.map((c,i)=>`
+<section class="band chap" id="${c.id}" aria-labelledby="${c.id}-h">
+ <div class="wrap">
+  <div>
+   <span class="num">World ${i+1}</span>
+   <h2 id="${c.id}-h">${c.title}</h2>
+   <ul class="place">${c.place.map(p=>`<li>${p}</li>`).join('')}</ul>
+   ${c.text}
+   ${c.quote?`<blockquote>${c.quote}</blockquote>`:''}
+  </div>
+  <figure class="${c.img.length>1?'pair':''}">
+   ${c.img.map((s,j)=>`<img src="images/${s}" alt="${c.alt[j]}" loading="lazy">`).join('')}
+   <figcaption>${c.cap}</figcaption>
+  </figure>
+ </div>
+</section>`).join('');
+
+const gal=[['work-jacket-dark','Work jacket, in sampling'],['grey-hoodie','The Passion Project hoodie'],['denim-jacket','Patched denim'],['passion-duo','Studio portrait'],['tee-rack','On the drying rack'],['filmmaker','Behind the scenes with alx.films'],['tote','Back to the roots'],['workshop','Flash workshop'],['studio-friends','In the studio']];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(([s,c])=>`<figure><img src="images/${s}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>g.scrollBy({left:d*(g.firstElementChild.offsetWidth+14),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const P=document.getElementById('paths');
+P.innerHTML=ahead.map((a,i)=>`<button class="path" aria-expanded="${i===0}"><h3>${a.t}</h3><span class="tag">${a.tag}</span><p>${a.p}</p></button>`).join('');
+P.addEventListener('click',e=>{const b=e.target.closest('.path');if(!b)return;const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open))});
+
+const links=[...document.querySelectorAll('#stops a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.hash==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.chap,#ahead').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
