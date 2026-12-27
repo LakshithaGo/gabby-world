@@ -1,0 +1,85 @@
+/* Boarding pass intro */
+body.intro-on{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#f6f3f0;color:#2a2a2a;overflow:hidden;touch-action:none;
+ font-family:"IBM Plex Mono",ui-monospace,monospace}
+#intro.done{display:none}
+#intro .stage{position:absolute;inset:0;transition:opacity .25s}
+#intro .hint{position:absolute;left:0;right:0;text-align:center;font:500 clamp(18px,2.4vw,24px)/1.3 Inter,system-ui,sans-serif;color:#8a8580;padding:0 16px}
+#intro .hint b{color:#2a2a2a;font-weight:500}
+#intro .skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));
+ min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d8d2cc;background:#fff;color:#5a5550;font:500 14px Inter,sans-serif;cursor:pointer}
+#intro .skip:focus-visible,#ticket:focus-visible{outline:3px solid #8a1a1d;outline-offset:3px}
+
+/* Ticket */
+#ticket{position:absolute;left:0;top:0;width:min(560px,88vw);aspect-ratio:2.5/1;container-type:inline-size;
+ cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;z-index:3;
+ filter:drop-shadow(0 18px 24px #0002)}
+#ticket.drag{cursor:grabbing}
+#ticket.anim{transition:transform .55s cubic-bezier(.2,.9,.3,1.2)}
+#ticket.inserted{z-index:1}
+.tk{position:absolute;inset:0;display:grid;grid-template-columns:73% 27%;border-radius:2.4cqw;overflow:hidden;
+ background:linear-gradient(160deg,#fbfaf6,#efebe3);color:#22201e}
+.tk::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 70%,#d5222a10,transparent 70%),
+ repeating-radial-gradient(circle at 85% 20%,transparent 0 3cqw,#d5222a0d 3cqw 3.2cqw);pointer-events:none}
+.tk .main,.tk .stub{position:relative;display:flex;flex-direction:column}
+.tk .stub{border-left:.35cqw dashed #cfc8bd;background:#f1ede5}
+.tk .bar{background:#d5222a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:1.6cqw 3cqw;
+ font:700 2.6cqw/1 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.tk .bar small{font-weight:500;font-size:1.45cqw;letter-spacing:.08em;opacity:.9}
+.tk .bar svg{width:3cqw;height:3cqw;margin-right:1.2cqw;vertical-align:-.5cqw}
+.tk .body{padding:1.8cqw 3cqw 0;flex:1;display:flex;flex-direction:column;gap:1.3cqw}
+.tk .row{display:flex;gap:4cqw;align-items:flex-end}
+.tk .f{display:flex;flex-direction:column;gap:.4cqw}
+.tk .l{font-size:1.25cqw;letter-spacing:.08em;color:#d5222a;font-weight:600}
+.tk .v{font-size:2.5cqw;font-weight:500;letter-spacing:.04em}
+.tk .v.big{font-size:4.6cqw;font-weight:500;letter-spacing:.06em;line-height:1}
+.tk .s{font-size:1.15cqw;letter-spacing:.08em;color:#77706a}
+.tk .plane{color:#d5222a;width:4cqw;height:4cqw;margin-bottom:1.6cqw}
+.tk .box{display:flex;justify-content:space-between;border:.25cqw solid #d9d2c7;border-radius:1cqw;padding:1.2cqw 2cqw}
+.tk .box .v{font-size:2.7cqw}
+.tk .note{font-size:1.15cqw;letter-spacing:.06em;color:#77706a;display:flex;justify-content:space-between}
+.tk .code{height:5.2cqw;margin:1cqw 3cqw 1.6cqw;
+ background:repeating-linear-gradient(90deg,#1d1b19 0 .3cqw,transparent .3cqw .55cqw,#1d1b19 .55cqw .7cqw,transparent .7cqw 1.2cqw,#1d1b19 1.2cqw 1.7cqw,transparent 1.7cqw 1.9cqw,#1d1b19 1.9cqw 2cqw,transparent 2cqw 2.6cqw)}
+.tk .stub .body{padding:1.8cqw 2.2cqw 0;gap:1.1cqw}
+.tk .stub .v{font-size:2cqw}
+.tk .stub .code{margin:1cqw 2.2cqw 1.6cqw;height:4cqw}
+
+/* Reader */
+#reader{position:absolute;left:0;top:0;width:min(470px,80vw);aspect-ratio:3.1/1;z-index:2;container-type:inline-size}
+.rd{position:absolute;inset:0}
+.rd .lip{position:absolute;left:1.5%;right:1.5%;top:0;height:16%;border-radius:2cqw 2cqw 0 0;
+ background:linear-gradient(#efe4c9,#ddcfae);box-shadow:inset 0 -.6cqw 0 #c9b992}
+.rd .lip::before,.rd .lip::after{content:"";position:absolute;top:38%;height:22%;width:20%;
+ background:repeating-linear-gradient(90deg,#6e6350 0 .5cqw,transparent .5cqw 1.4cqw)}
+.rd .lip::before{left:5%}.rd .lip::after{right:5%}
+.rd .slot{position:absolute;left:3%;right:3%;top:14%;height:3%;background:#3b3428;border-radius:1cqw}
+.rd .front{position:absolute;left:0;right:0;top:16%;bottom:0;border-radius:1.4cqw 1.4cqw 2.4cqw 2.4cqw;
+ background:linear-gradient(#ece0c2 0 22%,#d9caa5 22% 24%,#e7dbbc 24%);box-shadow:0 2.4cqw 4cqw -1cqw #0003,inset 0 -1cqw 1.4cqw #b9a77c66}
+.rd .panel{position:absolute;top:34%;bottom:10%;border-radius:1cqw;background:linear-gradient(#e9ddbd,#ddd0ac);box-shadow:inset 0 0 0 .3cqw #cdbd95}
+.rd .panel.a{left:3%;width:21%}.rd .panel.b{right:3%;width:21%}
+.rd .screen{position:absolute;left:26.5%;right:26.5%;top:34%;bottom:10%;border-radius:1.2cqw;background:#121212;
+ box-shadow:inset 0 0 0 .7cqw #2b2b2b,inset 0 1cqw 2cqw #000;display:grid;place-items:center;
+ font:400 7.4cqw/1 VT323,"IBM Plex Mono",monospace;letter-spacing:.18em;color:#8b8b85;text-shadow:0 0 1.2cqw currentColor;transition:color .2s}
+.rd .led{position:absolute;right:8.5%;top:56%;width:5cqw;height:5cqw;border-radius:50%;background:#3a3a36;
+ box-shadow:inset 0 0 0 .8cqw #2a2a28;transition:background .2s,box-shadow .2s}
+#reader[data-s=reading] .screen{color:#ffb21a}
+#reader[data-s=reading] .led{background:#ffc23a;box-shadow:0 0 3cqw 2cqw #ffb21a88,0 0 10cqw 5cqw #ffb21a44}
+#reader[data-s=error] .screen{color:#ff3b30}
+#reader[data-s=error] .led{background:#ff4b3e;box-shadow:0 0 3cqw 2cqw #ff3b3088,0 0 10cqw 5cqw #ff3b3044}
+#reader[data-s=success] .screen{color:#35e07a}
+#reader[data-s=success] .led{background:#4bf08a;box-shadow:0 0 3cqw 2cqw #35e07a88,0 0 10cqw 5cqw #35e07a44}
+#reader.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-6px 0}50%{translate:6px 0}75%{translate:-3px 0}}
+
+/* Takeoff */
+#intro .wipe{position:absolute;top:-80vh;left:0;width:150vw;height:260vh;background:#8a1a1d;transform:translateX(-160vw) rotate(-14deg);
+ z-index:10;pointer-events:none;visibility:hidden}
+#intro .wipe svg{position:absolute;right:-6vw;top:50%;width:clamp(70px,12vw,140px);height:auto;color:#f4e6cf;transform:rotate(14deg)}
+#intro.takeoff .skip{display:none}
+#intro.takeoff .wipe{visibility:visible;animation:wipe 1.5s cubic-bezier(.65,0,.35,1) forwards}
+#intro.takeoff{animation:fadebg 1.5s forwards}
+@keyframes wipe{from{transform:translateX(-160vw) rotate(-14deg)}to{transform:translateX(130vw) rotate(-14deg)}}
+@keyframes fadebg{0%,49%{background:#f6f3f0}50%,100%{background:transparent}}
+#intro.takeoff .stage{animation:hideStage 1.5s forwards}
+@keyframes hideStage{0%,48%{opacity:1}49%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#ticket.anim{transition:none}#intro.takeoff .wipe{animation-duration:.01s}}

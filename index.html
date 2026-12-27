@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabby World</title>
+<meta name="claude:search" content="A playful personal website that opens with a draggable boarding pass swiped through a retro card reader, then shows nine blind boxes on a curved carousel. Scroll to slide the boxes, click one to zoom in, spin it in 3D, and tap it four times to pop the lid and release stickers. Like a toy shop shelf, a blind box collection or a 3D product carousel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Yellowtail&family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<style>
+:root{color-scheme:light;--bg:#f6f3f0;--ink:#1f1d1b;--soft:#8a8580;--red:#8a1a1d;
+ --w:clamp(118px,15vw,180px);--h:calc(var(--w)*1.42);--d:calc(var(--w)*.7)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit}
+button:focus-visible,.item:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+.page{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.top .name{font-weight:600}
+.top .brand{font-family:Yellowtail,cursive;font-size:26px;color:var(--red)}
+.top .count{color:var(--soft);font-variant-numeric:tabular-nums}
+.head{text-align:center;padding:clamp(12px,3vh,36px) 16px 0}
+.head h1{margin:0;font:800 clamp(34px,5.4vw,64px)/1.02 Inter,sans-serif;letter-spacing:-.035em}
+.head p{margin:.5em 0 0;color:var(--soft)}
+
+.shelf{position:relative;flex:1;perspective:1600px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.shelf.drag{cursor:grabbing}
+.item{position:absolute;left:50%;top:44%;transform-style:preserve-3d;will-change:transform;cursor:pointer;outline:none}
+.item .cube{transform:rotateX(-10deg) rotateY(-28deg);transition:transform .4s}
+.item:hover .cube{transform:rotateX(-10deg) rotateY(-38deg) translateY(-8px)}
+.item .floor{position:absolute;left:0;top:calc(var(--h)/2 + 4px);width:calc(var(--w)*1.6);height:28px;translate:-50% 0;
+ background:radial-gradient(closest-side,#00000026,transparent);pointer-events:none}
+.item .cap{position:absolute;left:0;top:calc(var(--h)/2 + 34px);translate:-50% 0;white-space:nowrap;text-align:center;font-size:14px;color:var(--soft)}
+.item .cap b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:0 16px max(20px,env(safe-area-inset-bottom,0px))}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd6cf;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+.nav .dots{display:flex;gap:6px}
+.nav .dots i{width:7px;height:7px;border-radius:50%;background:#d6cec6;transition:all .25s}
+.nav .dots i.on{background:var(--ink);width:20px;border-radius:4px}
+
+.cube{position:relative;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:0;top:0;background:var(--c);border-radius:3px;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.f-front,.f-back{width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.f-left,.f-right{width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+.f-top,.f-bottom{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2)}
+.f-front{transform:translateZ(calc(var(--d)/2))}
+.f-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.f-right{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.f-left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.f-top{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.f-right::after,.f-left::after{background:linear-gradient(90deg,#00000024,#0000000c)}
+.f-top::after{background:#ffffff40}
+.f-bottom::after,.f-back::after{background:#00000014}
+.f-front::after{background:linear-gradient(135deg,#ffffff38,transparent 45%)}
+.label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 8% 9%;color:var(--t)}
+.label .no{font:700 calc(var(--w)*.2)/1 Fredoka,Inter,sans-serif}
+.label .q{font:700 calc(var(--w)*.42)/1 Fredoka,Inter,sans-serif;opacity:.25}
+.label .tag{font:700 calc(var(--w)*.07)/1 Inter,sans-serif;letter-spacing:.06em;background:#ffffffcc;color:#1f1d1b;padding:.5em .8em;border-radius:3px}
+.f-left .label,.f-right .label{justify-content:center}
+.f-left .label span,.f-right .label span{writing-mode:vertical-rl;font:700 calc(var(--w)*.08)/1 Inter,sans-serif;letter-spacing:.12em;opacity:.55}
+
+#focus{position:fixed;inset:0;z-index:50;background:#f6f3f0f5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ opacity:0;pointer-events:none;transition:opacity .3s}
+#focus.on{opacity:1;pointer-events:auto}
+#focus .fstage{perspective:1400px;width:100%;flex:1;display:grid;place-items:center;touch-action:none;cursor:grab}
+#focus .fstage.drag{cursor:grabbing}
+#focus .big{--w:clamp(170px,28vw,270px);--h:calc(var(--w)*1.42);--d:calc(var(--w)*.7)}
+#focus .wob{transform-style:preserve-3d}
+#focus .wob.go{animation:wob .5s}
+@keyframes wob{15%{transform:rotateZ(calc(var(--a)*1deg)) translateY(-8px)}35%{transform:rotateZ(calc(var(--a)*-1deg))}55%{transform:rotateZ(calc(var(--a)*.6deg))}75%{transform:rotateZ(calc(var(--a)*-.3deg))}}
+#focus .cube.ease{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+#focus .f-top{transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .4s .5s}
+#focus.open .f-top{transform:rotateX(90deg) translateZ(calc(var(--h)/2 + 220px)) rotateZ(35deg);opacity:0}
+#focus .ftext{text-align:center;padding:0 16px 8px}
+#focus .ftext b{display:block;font:800 clamp(26px,3.6vw,40px)/1.1 Inter,sans-serif;letter-spacing:-.03em}
+#focus .ftext span{color:var(--soft)}
+#focus .bar{display:flex;gap:10px;padding:8px 16px max(24px,env(safe-area-inset-bottom,0px))}
+#focus .bar button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #ddd6cf;background:#fff;cursor:pointer;font-weight:500}
+#focus .bar button.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sticker{position:fixed;left:0;top:0;z-index:60;width:clamp(78px,10vw,112px);aspect-ratio:1;display:grid;place-items:center;
+ border:5px solid #fff;box-shadow:0 10px 24px -6px #0004;font:700 13px/1.1 Fredoka,Inter,sans-serif;color:#1f1d1b;text-align:center;
+ transition:transform .9s cubic-bezier(.2,1.2,.4,1),opacity .3s;cursor:grab;touch-action:none;user-select:none}
+.sticker.s0{border-radius:50%}.sticker.s1{border-radius:22px}.sticker.s2{border-radius:50% 50% 50% 8px}
+@media(prefers-reduced-motion:reduce){.sticker,#focus .f-top,#focus .cube.ease{transition-duration:.01s}#focus .wob.go{animation:none}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Boarding pass intro">
+ <div class="stage">
+  <div id="reader" data-s="ready" aria-hidden="true"><div class="rd"><div class="lip"></div><div class="slot"></div><div class="front"></div><div class="panel a"></div><div class="screen">READY</div><div class="panel b"></div><div class="led"></div></div></div>
+  <div id="ticket" tabindex="0" role="button" aria-label="Boarding pass for Gabrielle Brideau, Montréal to Newark, August 2024. Drag it through the reader, or press Enter to swipe.">
+   <div class="tk">
+    <div class="main">
+     <div class="bar"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5v5.5l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5V13l8 2.5z"/></svg>AIR GABRIELLE</span><small>BOARDING PASS / CARTE D'EMBARQUEMENT</small></div>
+     <div class="body">
+      <div class="row">
+       <div class="f" style="flex:1"><span class="l">PASSENGER / PASSAGÈRE</span><span class="v">BRIDEAU / GABRIELLE</span><span class="s">ARTIST · ATHLETE · DREAMER</span></div>
+       <div class="f"><span class="l">FLIGHT / VOL</span><span class="v">AG 1707</span></div>
+       <div class="f"><span class="l">DATE</span><span class="v">AUG 2024</span></div>
+      </div>
+      <div class="row">
+       <div class="f"><span class="l">FROM / DE</span><span class="v big">YUL</span><span class="s">MONTRÉAL, QC</span></div>
+       <span class="plane"><svg style="transform:rotate(90deg)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5v5.5l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5V13l8 2.5z"/></svg></span>
+       <div class="f"><span class="l">TO / À</span><span class="v big">EWR</span><span class="s">NEWARK, NJ</span></div>
+       <div class="f" style="margin-left:auto;text-align:right"><span class="l">FINAL DESTINATION</span><span class="v">TCNJ</span><span class="s">EWING, NJ</span></div>
+      </div>
+      <div class="box">
+       <div class="f"><span class="l">GATE</span><span class="v">T7</span></div>
+       <div class="f"><span class="l">BOARDING</span><span class="v">17:00</span></div>
+       <div class="f"><span class="l">SEAT</span><span class="v">17A</span></div>
+       <div class="f"><span class="l">ZONE</span><span class="v">1</span></div>
+       <div class="f"><span class="l">SEQ</span><span class="v">0001</span></div>
+      </div>
+      <div class="note"><span>LOIN D'ICI · FAR FROM HERE</span><span>ONE WAY</span></div>
+     </div>
+     <div class="code"></div>
+    </div>
+    <div class="stub">
+     <div class="bar"><span>AIR G.</span><small>AG 1707</small></div>
+     <div class="body">
+      <div class="f"><span class="l">PASSENGER</span><span class="v">G. BRIDEAU</span></div>
+      <div class="f"><span class="l">FLIGHT · DATE</span><span class="v">AG 1707 · AUG 24</span></div>
+      <div class="f"><span class="l">YUL → EWR</span><span class="v">SEAT 17A</span></div>
+     </div>
+     <div class="code"></div>
+    </div>
+   </div>
+  </div>
+  <p class="hint">Swipe <b>boarding pass</b> to enter</p>
+ </div>
+ <button class="skip" type="button">Skip intro</button>
+ <div class="wipe" aria-hidden="true"><svg style="transform:rotate(76deg)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5v5.5l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5V13l8 2.5z"/></svg></div>
+</div>
+
+<div class="page">
+ <header class="top">
+  <span class="name">Gabby World</span>
+  <span class="brand">Loin d'ici</span>
+  <span class="count" id="count">01 / 09</span>
+ </header>
+ <div class="head">
+  <h1>Nine worlds. Pick a box.</h1>
+  <p>Scroll to browse the shelf, then click a box to open it.</p>
+ </div>
+ <div class="shelf" id="shelf" aria-label="Blind box shelf" role="listbox"></div>
+ <div class="nav">
+  <button id="prev" aria-label="Previous box">&larr;</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next box">&rarr;</button>
+ </div>
+</div>
+
+<div id="focus" aria-hidden="true">
+ <div class="fstage" id="fstage"><div class="wob" id="wob"></div></div>
+ <div class="ftext"><b id="ftitle">Box</b><span id="fhint">Drag to spin it. Tap it to open.</span></div>
+ <div class="bar"><button id="reset" type="button">Reset box</button><button id="close" class="dark" type="button">Back to shelf</button></div>
+</div>
+
+<script>
+{
+/* The nine boxes. Names, colours and stickers get designed here later. */
+const boxes=[
+ {name:'World one',c:'#f2c94c'},
+ {name:'World two',c:'#9ec5e8'},
+ {name:'World three',c:'#f4a6a6'},
+ {name:'World four',c:'#b9dcae'},
+ {name:'World five',c:'#c9b6e4'},
+ {name:'World six',c:'#f6b26b'},
+ {name:'World seven',c:'#ffffff'},
+ {name:'World eight',c:'#8fd3c7'},
+ {name:'World nine',c:'#e9484f',t:'#fff'}
+];
+const stickerColors=['#ffd84d','#ff8fab','#7fd1ff','#9be38f','#c7a6ff','#ffb067'];
+const pad=n=>String(n).padStart(2,'0');
+
+function cubeHTML(b,i,big){
+  const lab=`<div class="label"><span class="no">No.${pad(i+1)}</span><span class="q">?</span><span class="tag">BLIND BOX</span></div>`;
+  const side=`<div class="label"><span>GABBY WORLD</span></div>`;
+  return `<div class="cube${big?' big':''}" style="--c:${b.c};--t:${b.t||'#1f1d1b'}">
+   <div class="face f-front">${lab}</div><div class="face f-back"></div>
+   <div class="face f-right">${side}</div><div class="face f-left">${side}</div>
+   <div class="face f-top"></div><div class="face f-bottom"></div></div>`;
+}
+
+/* ---------- carousel ---------- */
+const shelf=document.getElementById('shelf'),dots=document.getElementById('dots'),count=document.getElementById('count');
+shelf.innerHTML=boxes.map((b,i)=>`<div class="item" role="option" tabindex="${i?-1:0}" data-i="${i}" aria-label="Box ${i+1}, ${b.name}">
+ <div class="floor"></div>${cubeHTML(b,i)}<div class="cap"><b>No.${pad(i+1)}</b>${b.name}</div></div>`).join('');
+dots.innerHTML=boxes.map(()=>'<i></i>').join('');
+const items=[...shelf.children],dotEls=[...dots.children];
+let cur=0,target=0,snapT=0,lastIdx=-1,focusOn=false;
+
+function place(){
+  const bw=items[0].querySelector('.f-front').offsetWidth||150,step=0.3;
+  const R=bw*1.75/Math.sin(step);
+  items.forEach((el,i)=>{
+    const d=i-cur,a=d*step;
+    const x=Math.sin(a)*R,z=(1-Math.cos(a))*R*.55;
+    el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${-a*1.1}rad) scale(${Math.max(.82,1-Math.abs(d)*.05)})`;
+    el.style.opacity=Math.abs(d)>4.3?0:1;
+    el.style.zIndex=100-Math.round(Math.abs(d)*10);
+  });
+  const idx=Math.round(cur);
+  if(idx!==lastIdx){lastIdx=idx;count.textContent=`${pad(idx+1)} / ${pad(boxes.length)}`;
+    dotEls.forEach((d,k)=>d.classList.toggle('on',k===idx));
+    items.forEach((el,k)=>el.tabIndex=k===idx?0:-1)}
+}
+function tick(){
+  cur+=(target-cur)*0.12;
+  if(Math.abs(target-cur)<0.001)cur=target;
+  place();requestAnimationFrame(tick);
+}
+const clamp=v=>Math.max(0,Math.min(boxes.length-1,v));
+function go(i){target=clamp(i)}
+function snap(){clearTimeout(snapT);snapT=setTimeout(()=>{target=Math.round(target)},140)}
+const introOn=()=>document.body.classList.contains('intro-on');
+
+addEventListener('wheel',e=>{
+  if(focusOn||introOn())return;
+  e.preventDefault();
+  const dv=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  target=clamp(target+dv/260);snap();
+},{passive:false});
+
+let sd=null;
+shelf.addEventListener('pointerdown',e=>{sd={x:e.clientX,t0:target,moved:0,id:e.pointerId,it:e.target.closest('.item')}});
+shelf.addEventListener('pointermove',e=>{
+  if(!sd)return;const dx=e.clientX-sd.x;sd.moved=Math.max(sd.moved,Math.abs(dx));
+  if(sd.moved>6){if(!shelf.classList.contains('drag')){shelf.classList.add('drag');shelf.setPointerCapture(sd.id)}
+    target=clamp(sd.t0-dx/220)}
+});
+shelf.addEventListener('pointerup',()=>{
+  if(!sd)return;const s=sd;sd=null;shelf.classList.remove('drag');
+  if(s.moved>6){target=Math.round(target);return}
+  if(s.it)openBox(+s.it.dataset.i);
+});
+shelf.addEventListener('pointercancel',()=>{sd=null;shelf.classList.remove('drag');target=Math.round(target)});
+document.getElementById('prev').onclick=()=>go(Math.round(target)-1);
+document.getElementById('next').onclick=()=>go(Math.round(target)+1);
+addEventListener('keydown',e=>{
+  if(introOn())return;
+  if(focusOn){focusKeys(e);return}
+  const k=Math.round(target);
+  if(e.key==='ArrowRight'){go(k+1);items[clamp(k+1)].focus({preventScroll:true})}
+  if(e.key==='ArrowLeft'){go(k-1);items[clamp(k-1)].focus({preventScroll:true})}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('item')){e.preventDefault();openBox(+e.target.dataset.i)}
+});
+addEventListener('resize',place);
+requestAnimationFrame(tick);
+
+/* ---------- focus view ---------- */
+const focus=document.getElementById('focus'),fstage=document.getElementById('fstage'),wob=document.getElementById('wob');
+const ftitle=document.getElementById('ftitle'),fhint=document.getElementById('fhint');
+let box=0,cube=null,M=null,taps=0,opened=false,vel={x:0,y:0},spin=0,stickers=[];
+const BASE='rotateX(-14deg) rotateY(-30deg)';
+const HINT='Drag to spin it. Tap it to open.';
+
+function openBox(i){
+  go(i);box=i;focusOn=true;taps=0;opened=false;
+  wob.innerHTML=cubeHTML(boxes[i],i,true);cube=wob.firstElementChild;
+  M=new DOMMatrix(BASE);cube.style.transform=M.toString();
+  ftitle.textContent=`No.${pad(i+1)}  ${boxes[i].name}`;fhint.textContent=HINT;
+  focus.classList.remove('open');focus.classList.add('on');focus.setAttribute('aria-hidden','false');
+  document.getElementById('close').focus({preventScroll:true});
+}
+function closeBox(){
+  focusOn=false;cancelAnimationFrame(spin);clearStickers();
+  focus.classList.remove('on','open');focus.setAttribute('aria-hidden','true');
+  items[box]?.focus({preventScroll:true});
+}
+function clearStickers(){stickers.forEach(s=>s.remove());stickers=[]}
+function resetBox(){
+  clearStickers();taps=0;opened=false;focus.classList.remove('open');cancelAnimationFrame(spin);
+  cube.classList.add('ease');M=new DOMMatrix(BASE);cube.style.transform=M.toString();
+  setTimeout(()=>cube.classList.remove('ease'),620);fhint.textContent=HINT;
+}
+function rotateBy(dx,dy){
+  M=new DOMMatrix().rotate(-dy*0.5,dx*0.5,0).multiply(M);
+  cube.style.transform=M.toString();
+}
+function inertia(){
+  vel.x*=0.94;vel.y*=0.94;
+  if(Math.abs(vel.x)+Math.abs(vel.y)<0.05)return;
+  rotateBy(vel.x,vel.y);spin=requestAnimationFrame(inertia);
+}
+function tap(){
+  if(opened)return;
+  taps++;
+  if(taps<4){
+    wob.style.setProperty('--a',taps*5);
+    wob.classList.remove('go');void wob.offsetWidth;wob.classList.add('go');
+    fhint.textContent=['','It moved. Keep going.','Something is rattling inside\u2026','One more tap!'][taps];
+    return;
+  }
+  opened=true;cancelAnimationFrame(spin);
+  cube.classList.add('ease');M=new DOMMatrix('rotateX(-22deg) rotateY(-24deg)');cube.style.transform=M.toString();
+  setTimeout(()=>{focus.classList.add('open');burst()},500);
+  fhint.textContent='Your stickers! Drag them around.';
+}
+function burst(){
+  cube.classList.remove('ease');
+  const r=cube.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2-40;
+  const W=innerWidth,H=innerHeight,n=6,sz=Math.min(112,Math.max(78,W*.1));
+  for(let k=0;k<n;k++){
+    const s=document.createElement('div');
+    s.className='sticker s'+(k%3);s.style.background=stickerColors[k%stickerColors.length];
+    s.textContent='Sticker '+(k+1);
+    s.style.opacity='0';s.style.transform=`translate(${cx-sz/2}px,${cy-sz/2}px) scale(.2)`;
+    document.body.appendChild(s);stickers.push(s);
+    const ang=Math.PI+k*(Math.PI*2/n)+0.3;
+    const tx=Math.max(12,Math.min(W-sz-12,cx+Math.cos(ang)*Math.min(W*.36,420)-sz/2));
+    const ty=Math.max(12,Math.min(H-sz-130,cy+Math.sin(ang)*Math.min(H*.3,260)-sz/2));
+    const rot=(Math.random()*36-18).toFixed(1);
+    Object.assign(s.dataset,{x:tx,y:ty,r:rot});
+    setTimeout(()=>{s.style.opacity='1';s.style.transform=`translate(${tx}px,${ty}px) scale(1) rotate(${rot}deg)`},80+k*90);
+    dragSticker(s);
+  }
+}
+function dragSticker(s){
+  let st=null;
+  const put=sc=>s.style.transform=`translate(${s.dataset.x}px,${s.dataset.y}px) scale(${sc}) rotate(${s.dataset.r}deg)`;
+  s.addEventListener('pointerdown',e=>{e.stopPropagation();s.setPointerCapture(e.pointerId);s.style.transition='none';
+    st={x:e.clientX-s.dataset.x,y:e.clientY-s.dataset.y};s.style.zIndex=70});
+  s.addEventListener('pointermove',e=>{if(!st)return;s.dataset.x=e.clientX-st.x;s.dataset.y=e.clientY-st.y;put(1.06)});
+  const up=()=>{if(!st)return;st=null;s.style.transition='';s.style.zIndex='';put(1)};
+  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
+}
+
+let fd=null;
+fstage.addEventListener('pointerdown',e=>{
+  cancelAnimationFrame(spin);fstage.setPointerCapture(e.pointerId);fstage.classList.add('drag');
+  fd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:0};vel={x:0,y:0};
+});
+fstage.addEventListener('pointermove',e=>{
+  if(!fd)return;const dx=e.clientX-fd.lx,dy=e.clientY-fd.ly;fd.lx=e.clientX;fd.ly=e.clientY;
+  fd.moved=Math.max(fd.moved,Math.hypot(e.clientX-fd.x,e.clientY-fd.y));
+  if(fd.moved>5){rotateBy(dx,dy);vel={x:dx,y:dy}}
+});
+fstage.addEventListener('pointerup',e=>{
+  if(!fd)return;const f=fd;fd=null;fstage.classList.remove('drag');
+  if(f.moved<=5&&performance.now()-f.t<400){
+    const r=cube.getBoundingClientRect();
+    if(e.clientX>r.left-30&&e.clientX<r.right+30&&e.clientY>r.top-30&&e.clientY<r.bottom+30)tap();
+    return;
+  }
+  inertia();
+});
+fstage.addEventListener('pointercancel',()=>{fd=null;fstage.classList.remove('drag')});
+function focusKeys(e){
+  if(e.key==='Escape')closeBox();
+  else if(e.key==='ArrowLeft')rotateBy(-24,0);else if(e.key==='ArrowRight')rotateBy(24,0);
+  else if(e.key==='ArrowUp')rotateBy(0,-24);else if(e.key==='ArrowDown')rotateBy(0,24);
+  else if(e.key.toLowerCase()==='t')tap();
+}
+document.getElementById('close').onclick=closeBox;
+document.getElementById('reset').onclick=resetBox;
+}
+</script>
+<script src="intro.js"></script>
+</body>
+</html>
